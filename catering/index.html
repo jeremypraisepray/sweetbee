@@ -325,15 +325,19 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
       <pre id="slip-text"></pre>
     </div>
     <div class="slip-actions">
-      <button class="cta" type="button" id="copy">Copy inquiry slip</button>
+      <button class="cta" type="button" id="send">Send inquiry</button>
       <button class="ghost" type="button" id="edit">Edit order</button>
     </div>
-    <ol class="how">
-      <li><span>Copy your inquiry slip.</span></li>
-      <li><span>Send us an Instagram DM with the word <span class="dm">CATERING</span> and paste the slip.</span></li>
-      <li><span>We'll review it and reply to confirm your pickup date and final price. Your order is final once we confirm.</span></li>
-    </ol>
-    <p class="hint" id="copy-status" aria-live="polite"></p>
+    <p class="hint" id="send-status" aria-live="polite" style="margin-top:12px"></p>
+    <div class="notice" id="sent" hidden style="margin-top:18px"><b>Thank you, your inquiry was sent.</b><span>We'll review it and reach out to confirm your pickup date and final price. Your order is final once we confirm.</span></div>
+    <details id="backup" style="margin-top:22px">
+      <summary class="hint" style="cursor:pointer">Having trouble sending? Send it by Instagram instead</summary>
+      <ol class="how">
+        <li><span>Copy your inquiry slip. <button class="ghost" type="button" id="copy" style="padding:8px 14px;margin-left:6px">Copy</button></span></li>
+        <li><span>Send us an Instagram DM with the word <span class="dm">CATERING</span> and paste the slip.</span></li>
+      </ol>
+      <p class="hint" id="copy-status" aria-live="polite"></p>
+    </details>
   </section>
 
   <footer>
@@ -593,12 +597,37 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     L.push('',`Estimated total: ${money(c.pkgPrice+c.alcPrice)} before tax  ·  ${c.filled} dozen`,'Final price confirmed by Sweet Bee.');
     if($('f-notes').value.trim()) L.push('','Notes: '+$('f-notes').value.trim());
     $('slip-text').textContent=L.join('\n');
+    lastInquiry={ name, phone, email, ig:$('f-ig').value.trim(), date:d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}), time:fmtTime($('f-time').value), pkg:c.p?('Package '+c.p.id):'Build your own', slip:L.join('\n') };
+    $('sent').hidden=true; $('send').disabled=false; $('send').textContent='Send inquiry'; $('send-status').textContent='';
     $('slip-wrap').hidden=false; $('copy-status').textContent='';
     $('slip-wrap').scrollIntoView({behavior:'smooth',block:'start'});
   }
   $('order').addEventListener('submit',e=>{e.preventDefault(); review();});
   $('review').onclick=review;
   $('edit').onclick=()=>$('h-pkg').scrollIntoView({behavior:'smooth',block:'start'});
+  // ---- email the inquiry to Sweet Bee (FormSubmit, no account needed)
+  const INBOX='hello@sweetbeebakehouse.com';
+  let lastInquiry=null;
+  $('send').onclick=async()=>{
+    if(!lastInquiry) return;
+    const btn=$('send'); btn.disabled=true; btn.textContent='Sending…'; $('send-status').textContent='';
+    const q=lastInquiry, body={
+      _subject:`Catering inquiry – ${q.name} – ${q.date}${q.time?' '+q.time:''} – ${q.pkg}`,
+      _template:'box', _captcha:'false', _honey:'',
+      Name:q.name, Phone:q.phone||'—', Email:q.email||'—', Instagram:q.ig||'—',
+      Pickup:`${q.date}${q.time?' at '+q.time:''}`, Package:q.pkg, 'Inquiry slip':q.slip };
+    if(q.email) body._replyto=q.email;
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/'+INBOX,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+      const out=await res.json().catch(()=>({}));
+      if(!res.ok || String(out.success)==='false') throw new Error(out.message||res.status);
+      btn.textContent='Sent ✓'; $('sent').hidden=false; $('sent').scrollIntoView({behavior:'smooth',block:'center'});
+      try{ localStorage.removeItem(KEY); }catch(e){}
+    }catch(e){
+      btn.disabled=false; btn.textContent='Try again';
+      $('send-status').textContent="We couldn't send that just now. Please try again, or use the Instagram option below."; $('backup').open=true;
+    }
+  };
   $('copy').onclick=()=>{
     const txt=$('slip-text').textContent;
     const done=()=>{ $('copy-status').textContent='Copied. Now DM us “CATERING” on Instagram and paste your slip. We’ll review and confirm your order.'; };
