@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Sweet Bee Bakehouse catering: croissant, cookie and macaron packages by the dozen. 6-day notice, Monday to Saturday pickup.">
+<meta name="description" content="Sweet Bee Bakehouse catering: croissant, cookie and macaron packages by the dozen. One week notice, Wednesday to Saturday pickup, 8 AM to 6 PM.">
 <meta property="og:title" content="Sweet Bee Catering">
-<meta property="og:description" content="Croissants, cookies, macarons and sweets by the dozen. Pick a package and send us your order slip.">
+<meta property="og:description" content="Croissants, cookies, macarons and sweets by the dozen. Pick a package and send us your catering inquiry.">
 <meta property="og:image" content="glazed.jpg">
 <link rel="icon" href="bee.png">
 <style>:root{color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 <title>Sweet Bee Catering</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one narrow column like a bakery order slip. Photo-led hero, package cards, a honeycomb that fills as dozens are added, a sticky tally, and a printed-style order slip at the end. */
 :root{
-  --bg:#F3EFE9; --surface:#FBF9F5; --fg:#1C1916; --muted:#6F665C; --line:#DDD5CA;
-  --honey:#B9762A; --honey-soft:#E7C58C; --cocoa:#5E3A1E; --ink:#1C1916; --on-ink:#F3EFE9; --danger:#A8402C;
+  --bg:#F3EFE9; --surface:#FBF9F5; --fg:#1C1916; --muted:#564E45; --line:#D3C9BC;
+  --honey:#9A5F1C; --honey-soft:#E7C58C; --cocoa:#5E3A1E; --ink:#1C1916; --on-ink:#F3EFE9; --danger:#A8402C;
   --display:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --body:"Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#151311; --surface:#1F1C19; --fg:#F1ECE4; --muted:#A99F93; --line:#3A342E;
+  --bg:#151311; --surface:#1F1C19; --fg:#F1ECE4; --muted:#C2B8AB; --line:#3A342E;
   --honey:#E3A64E; --honey-soft:#8A6A3A; --cocoa:#B9875A; --ink:#F1ECE4; --on-ink:#151311; --danger:#E58B78; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#151311; --surface:#1F1C19; --fg:#F1ECE4; --muted:#A99F93; --line:#3A342E;
+  --bg:#151311; --surface:#1F1C19; --fg:#F1ECE4; --muted:#C2B8AB; --line:#3A342E;
   --honey:#E3A64E; --honey-soft:#8A6A3A; --cocoa:#B9875A; --ink:#F1ECE4; --on-ink:#151311; --danger:#E58B78; color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -34,8 +34,8 @@ html{scroll-behavior:smooth}
 body{background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.55;
   padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 120px}
 .wrap{max-width:640px; margin:0 auto}
-h1,h2,h3{font-family:var(--display); font-weight:500; text-wrap:balance; margin:0; line-height:1.05}
-.eyebrow{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--honey); font-weight:500}
+h1,h2,h3{font-family:var(--display); font-weight:600; text-wrap:balance; margin:0; line-height:1.05}
+.eyebrow{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--honey); font-weight:600}
 .muted{color:var(--muted)}
 .num{font-variant-numeric:lining-nums tabular-nums}
 
@@ -55,15 +55,15 @@ h1,h2,h3{font-family:var(--display); font-weight:500; text-wrap:balance; margin:
 .seal{position:absolute; right:-6px; bottom:-30px; width:120px; height:120px; display:grid; place-items:center; text-align:center;
   background:var(--ink); color:var(--on-ink); clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); transform:rotate(-6deg)}
 .seal b{display:block; font-family:var(--display); font-weight:600; font-size:46px; line-height:.85; font-variant-numeric:lining-nums}
-.seal span{display:block; font-size:9px; letter-spacing:.16em; text-transform:uppercase; margin-top:5px; color:var(--honey)}
+.seal span{display:block; font-size:9px; font-weight:700; letter-spacing:.08em; max-width:70px; margin-inline:auto; line-height:1.2; text-transform:uppercase; margin-top:5px; color:var(--honey)}
 .hero h1{font-size:clamp(46px, 12vw, 76px); letter-spacing:-.01em}
 .hero h1 em{font-style:italic; color:var(--honey)}
 .lede{font-size:17px; max-width:34em; margin:0}
 .facts{display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--line)}
 .facts div{padding:14px 8px; display:grid; gap:2px; min-width:0}
 .facts div + div{border-left:1px solid var(--line)}
-.facts b{font-family:var(--display); font-size:24px; font-weight:600; line-height:1; font-variant-numeric:lining-nums}
-.facts span{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.facts b{font-family:var(--display); font-size:26px; font-weight:700; line-height:1; font-variant-numeric:lining-nums}
+.facts span{font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
 .cta{display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--ink); color:var(--on-ink); border:0; border-radius:99px;
   padding:15px 26px; font:600 15px/1 var(--body); letter-spacing:.04em; text-decoration:none; cursor:pointer}
 .cta:focus-visible,.step-btn:focus-visible,.ghost:focus-visible,.chip input:focus-visible + span,.pkg input:focus-visible + .pkg-body{outline:2px solid var(--honey); outline-offset:3px}
@@ -80,7 +80,8 @@ h1,h2,h3{font-family:var(--display); font-weight:500; text-wrap:balance; margin:
 .terms{margin-top:52px; background:var(--ink); color:var(--on-ink); border-radius:6px; padding:22px; display:grid; gap:14px}
 .terms h2{font-size:28px}
 .terms ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
-.terms li{display:grid; grid-template-columns:22px 1fr; gap:8px; align-items:baseline; font-size:15px}
+.terms li{display:grid; grid-template-columns:22px 1fr; gap:8px; align-items:baseline; font-size:16px; line-height:1.5}
+.terms b{font-weight:700; color:var(--on-ink)}
 .terms li::before{content:""; width:10px; height:11px; background:var(--honey); clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); transform:translateY(1px)}
 .terms .eyebrow{color:var(--honey)}
 
@@ -88,47 +89,47 @@ h1,h2,h3{font-family:var(--display); font-weight:500; text-wrap:balance; margin:
 form{margin-top:52px; display:grid; gap:50px}
 .sec{display:grid; gap:18px}
 .sec-head{display:flex; align-items:baseline; gap:14px; border-bottom:1px solid var(--fg); padding-bottom:10px}
-.sec-head .n{font-family:var(--display); font-size:22px; color:var(--honey); font-variant-numeric:lining-nums}
+.sec-head .n{font-family:var(--display); font-size:24px; font-weight:700; color:var(--honey); font-variant-numeric:lining-nums}
 .sec-head h2{font-size:34px}
-.sec-head .opt{margin-left:auto; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.sec-head .opt{margin-left:auto; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
 .field{display:grid; gap:6px; min-width:0}
 .field.full{grid-column:1/-1}
-.l{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
-.hint{font-size:13px; color:var(--muted)}
+.l{font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--fg)}
+.hint{font-size:14px; color:var(--muted)}
 input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],select,textarea{
   width:100%; font:400 16px/1.4 var(--body); color:var(--fg); background:transparent; border:0; border-bottom:1px solid var(--line);
   padding:8px 0 10px; border-radius:0; outline:none; min-width:0}
 textarea{resize:vertical; min-height:96px; border:1px solid var(--line); padding:12px; border-radius:4px}
 input:focus,select:focus,textarea:focus{border-color:var(--honey)}
-.err{color:var(--danger); font-size:14px}
+.err{color:var(--danger); font-size:15px; font-weight:600}
 .err:empty{display:none}
 
 /* packages */
 .pkgs{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .pkg{position:relative; display:block; cursor:pointer; min-width:0}
 .pkg input{position:absolute; opacity:0; inset:0; cursor:pointer}
-.pkg-body{height:100%; border:1px solid var(--line); background:var(--surface); border-radius:6px; padding:16px; display:grid; gap:8px; align-content:start; transition:border-color .15s, box-shadow .15s}
-.pkg input:checked + .pkg-body{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
-.pkg-no{display:flex; justify-content:space-between; align-items:center; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
-.pkg-no .tick{width:18px; height:18px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:11px; color:transparent}
-.pkg input:checked + .pkg-body .tick{background:var(--ink); border-color:var(--ink); color:var(--on-ink)}
-.pkg h3{font-size:24px; line-height:1.1}
-.pkg ul{margin:0; padding:0 0 0 16px; font-size:13px; color:var(--muted); display:grid; gap:2px}
-.pkg .price{font-family:var(--display); font-size:24px; font-weight:600; margin-top:auto; font-variant-numeric:lining-nums}
+.pkg-body{height:100%; border:1.5px solid var(--line); background:var(--surface); border-radius:8px; padding:18px; display:grid; gap:10px; align-content:start; transition:border-color .15s, box-shadow .15s}
+.pkg input:checked + .pkg-body{border-color:var(--honey); box-shadow:inset 0 0 0 1.5px var(--honey); background:color-mix(in srgb, var(--honey) 7%, var(--surface))}
+.pkg-no{display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--honey)}
+.pkg-no .tick{width:22px; height:22px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:11px; color:transparent}
+.pkg input:checked + .pkg-body .tick{background:var(--honey); border-color:var(--honey); color:#fff}
+.pkg h3{font-family:var(--body); font-size:20px; font-weight:700; line-height:1.2; letter-spacing:-.005em; color:var(--fg)}
+.pkg ul{margin:0; padding:0 0 0 18px; font-size:14px; line-height:1.4; color:var(--muted); display:grid; gap:3px}
+.pkg .price{font-family:var(--display); font-size:28px; font-weight:700; color:var(--fg); margin-top:auto; font-variant-numeric:lining-nums}
 .pkg.byo .pkg-body{background:transparent; border-style:dashed}
 
 .picks{border-left:2px solid var(--honey); padding:4px 0 4px 16px; display:grid; gap:14px}
-.picks h3{font-size:26px}
-.picks .rule{font-size:13px; color:var(--muted); margin-top:-8px}
-.counter{font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--honey); font-variant-numeric:tabular-nums}
+.picks h3{font-size:28px}
+.picks .rule{font-size:15px; color:var(--fg); margin-top:-8px}
+.counter{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--honey); font-variant-numeric:tabular-nums}
 .included{display:grid; gap:4px; font-size:15px}
 .included div{display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding-block:8px}
 
 .choices{display:flex; flex-wrap:wrap; gap:8px}
 .chip{position:relative}
 .chip input{position:absolute; opacity:0; inset:0; cursor:pointer; margin:0}
-.chip span{display:inline-block; border:1px solid var(--line); border-radius:99px; padding:8px 14px; font-size:14px; background:var(--surface); transition:background .15s, color .15s, border-color .15s}
+.chip span{display:inline-block; border:1.5px solid var(--line); border-radius:99px; padding:10px 16px; font-size:15px; font-weight:500; background:var(--surface); transition:background .15s, color .15s, border-color .15s}
 .chip input:checked + span{background:var(--ink); color:var(--on-ink); border-color:var(--ink)}
 .chip input:disabled + span{opacity:.4}
 .chip small{font-size:11px; opacity:.75}
@@ -142,34 +143,35 @@ input:focus,select:focus,textarea:focus{border-color:var(--honey)}
 #comb polygon.sweet{fill:var(--honey-soft); stroke:var(--honey-soft)}
 #comb polygon.pending{stroke:var(--honey); stroke-dasharray:3 2}
 .comb-read{display:grid; gap:6px; min-width:0}
-.comb-read .big{font-family:var(--display); font-size:46px; line-height:.9; font-variant-numeric:lining-nums}
+.comb-read .big{font-family:var(--display); font-weight:700; font-size:46px; line-height:.9; font-variant-numeric:lining-nums}
 .comb-read .big small{font-size:22px; color:var(--muted)}
-.comb-read .msg{font-size:14px; color:var(--muted)}
-.legend{display:flex; gap:12px; font-size:12px; color:var(--muted); flex-wrap:wrap}
+.comb-read .msg{font-size:15px; color:var(--fg)}
+.legend{display:flex; gap:12px; font-size:13px; color:var(--muted); flex-wrap:wrap}
 .legend i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px}
 
-.group-label{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:10px 0 -8px; display:flex; justify-content:space-between; gap:10px}
+.group-label{font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--fg); margin:10px 0 -8px; display:flex; justify-content:space-between; gap:10px}
 .items{display:grid}
 .item{display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:13px 0; border-bottom:1px solid var(--line)}
-.item .name{font-family:var(--display); font-size:22px; line-height:1.15}
-.item .price{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
-.item .allergen{font-size:12px; color:var(--honey); letter-spacing:.04em}
+.item .name{font-family:var(--body); font-size:17px; font-weight:600; line-height:1.25}
+.item .price{font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums}
+.item .allergen{font-size:13px; font-weight:600; color:var(--danger)}
 .stepper{display:flex; align-items:center; gap:4px}
-.step-btn{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--fg); font:500 20px/1 var(--body); cursor:pointer; display:grid; place-items:center}
+.step-btn{width:42px; height:42px; border-radius:50%; border:1.5px solid var(--fg); background:var(--surface); color:var(--fg); font:500 20px/1 var(--body); cursor:pointer; display:grid; place-items:center}
 .step-btn:disabled{opacity:.35; cursor:default}
-.qty{min-width:56px; text-align:center; font-variant-numeric:tabular-nums; font-size:14px}
-.qty b{font-family:var(--display); font-size:24px; font-weight:600}
+.qty{min-width:58px; text-align:center; font-variant-numeric:tabular-nums; font-size:14px; font-weight:500}
+.qty b{font-family:var(--display); font-size:26px; font-weight:700}
 .item.on .name{color:var(--honey)}
+.item.on .step-btn:last-child, .item .step-btn:not(:disabled):hover{background:var(--ink); color:var(--on-ink); border-color:var(--ink)}
 
 .grp{border-bottom:1px solid var(--line)}
 .grp summary{list-style:none; cursor:pointer; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; padding:14px 0; border-top:1px solid var(--fg)}
 .grp summary::-webkit-details-marker{display:none}
-.grp summary::after{content:"+"; margin-left:auto; font-size:20px; line-height:1; color:var(--muted)}
-.grp[open] summary::after{content:"−"}
+.grp summary::after{content:"Show"; margin-left:auto; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; line-height:1; color:var(--honey)}
+.grp[open] summary::after{content:"Hide"}
 .grp summary:focus-visible{outline:2px solid var(--honey); outline-offset:3px}
-.gname{font-family:var(--display); font-size:24px}
-.gmeta{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-.gcount{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--honey)}
+.gname{font-family:var(--display); font-size:26px; font-weight:700}
+.gmeta{font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.gcount{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--honey)}
 .grp .item:last-child{border-bottom:0}
 
 /* sticky tally */
@@ -177,9 +179,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--honey)}
   padding:12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
 .tally-in{max-width:640px; margin:0 auto; display:flex; align-items:center; gap:14px}
 .meter{flex:1; min-width:0; display:grid; gap:2px; font-variant-numeric:tabular-nums}
-.meter b{font-size:15px; font-weight:600}
-.meter span{font-size:12px; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tally .cta{background:var(--honey); color:#1C1916; padding:12px 18px; white-space:nowrap}
+.meter b{font-size:17px; font-weight:700}
+.meter span{font-size:13px; opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tally .cta{background:#E3A64E; color:#1C1916; font-weight:700; padding:12px 18px; white-space:nowrap}
 
 /* order slip */
 #slip-wrap{margin-top:56px}
@@ -189,28 +191,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--honey)}
 .slip-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px dashed var(--line); padding-bottom:14px}
 .slip-head .wm{width:150px}
 .slip-head small{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); text-align:right}
-.slip pre{white-space:pre-wrap; word-break:break-word; font:400 14px/1.7 var(--body); margin:16px 0 0; font-variant-numeric:tabular-nums}
+.slip pre{white-space:pre-wrap; word-break:break-word; font:400 15px/1.7 var(--body); margin:16px 0 0; font-variant-numeric:tabular-nums}
 .slip-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
 .ghost{background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:99px; padding:13px 20px; font:500 14px/1 var(--body); cursor:pointer}
 .how{display:grid; gap:10px; margin-top:22px; padding:0; list-style:none; counter-reset:s}
 .how li{counter-increment:s; display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:baseline}
 .how li::before{content:counter(s); font-family:var(--display); font-size:22px; color:var(--honey)}
-.dm{font-weight:600; letter-spacing:.06em}
+.dm{font-weight:700; letter-spacing:.06em}
+.notice{border:1.5px solid var(--honey); background:color-mix(in srgb, var(--honey) 9%, var(--surface)); border-radius:8px; padding:14px 16px; display:grid; gap:4px; font-size:15px; line-height:1.45}
+.notice b{font-size:16px; font-weight:700; color:var(--fg)}
 footer{margin-top:64px; padding-top:22px; border-top:1px solid var(--line); display:grid; justify-items:center; gap:10px; text-align:center}
 footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
 
 @media (max-width:460px){
   .grid2{grid-template-columns:1fr}
   .pkgs{grid-template-columns:1fr 1fr; gap:10px}
-  .pkg-body{padding:13px}
-  .pkg h3{font-size:21px}
+  .pkg-body{padding:14px}
+  .pkg h3{font-size:18px}
+  .pkg .price{font-size:25px}
   .craft{grid-template-columns:1fr; gap:16px}
   .craft img{aspect-ratio:4/3}
   .craft h2{font-size:30px}
   .comb-card{grid-template-columns:104px 1fr; padding:14px; gap:14px}
   #comb{width:104px}
   .comb-read .big{font-size:38px}
-  .item .name{font-size:20px}
+  .item .name{font-size:16px}
   .seal{width:104px; height:104px; bottom:-26px}
   .seal b{font-size:40px}
   .wm{width:140px}
@@ -231,17 +236,17 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
   <section class="hero" id="top">
     <figure class="hero-photo">
       <img src="glazed.jpg" alt="A tray of chocolate-striped croissants being brushed with glaze">
-      <div class="seal" aria-label="Six day order notice"><div><b>6</b><span>day notice</span></div></div>
+      <div class="seal" aria-label="One week minimum order notice"><div><b>1</b><span>week notice</span></div></div>
     </figure>
     <div class="eyebrow">Sweet Bee Catering</div>
     <h1>Catering, <em>by the dozen.</em></h1>
-    <p class="lede">Croissants, cookies, macarons and sweets for your next gathering. Pick a package or build your own, then send us your order slip. We'll confirm the details and the final price.</p>
+    <p class="lede">Croissants, cookies, macarons and sweets for your next gathering. Pick a package or build your own, then send us your catering inquiry. Your order is finalized once we review and confirm it with you.</p>
     <div class="facts">
       <div><b>4</b><span>Packages</span></div>
-      <div><b>6 days</b><span>Notice</span></div>
-      <div><b>Mon–Sat</b><span>Pickup</span></div>
+      <div><b>1 week</b><span>Min. notice</span></div>
+      <div><b>Wed–Sat</b><span>Pickup</span></div>
     </div>
-    <div><a class="cta" href="#order">Start your order slip</a></div>
+    <div><a class="cta" href="#order">Start your inquiry</a></div>
   </section>
 
   <section class="craft">
@@ -258,11 +263,12 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     <span class="eyebrow">Before you order</span>
     <h2 id="h-terms">Good to know</h2>
     <ul>
-      <li><span><b>6-day order notice required.</b> The earliest date you can request is shown in the form.</span></li>
-      <li><span><b>Pickup Monday to Saturday only.</b> No Sunday pickups available.</span></li>
+      <li><span><b>This is an inquiry, not a final order.</b> Your order is finalized once we review your request and confirm it with you.</span></li>
+      <li><span><b>One week minimum notice.</b> The earliest date you can request is shown in the form.</span></li>
+      <li><span><b>Pickup Wednesday to Saturday, 8 AM to 6 PM.</b> No pickups Sunday to Tuesday.</span></li>
       <li><span>Everything is priced by the dozen. Macarons come in sets of 24, flavors are baker's choice.</span></li>
       <li><span>Allergens: Chunky Monkey cookies contain walnuts, Almond cookies contain almonds, Cowboy cookies contain pecans.</span></li>
-      <li><span>Prices are before tax. Sweet Bee confirms every order and the final total.</span></li>
+      <li><span>Prices are before tax. We'll confirm your final total when we confirm your order.</span></li>
     </ul>
   </section>
 
@@ -274,8 +280,8 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
         <div class="field"><label class="l" for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="(832) 555-0123"></div>
         <div class="field"><label class="l" for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="you@email.com"></div>
         <div class="field"><label class="l" for="f-ig">Instagram <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="f-ig" type="text" placeholder="@yourhandle"></div>
-        <div class="field"><label class="l" for="f-date">Pickup date</label><input id="f-date" type="date"><span class="hint" id="date-hint">Monday to Saturday, at least 6 days out.</span></div>
-        <div class="field"><label class="l" for="f-time">Pickup time</label><input id="f-time" type="time"></div>
+        <div class="field"><label class="l" for="f-date">Pickup date</label><input id="f-date" type="date"><span class="hint" id="date-hint">Wednesday to Saturday, at least one week out.</span></div>
+        <div class="field"><label class="l" for="f-time">Pickup time</label><select id="f-time"><option value="">Choose a time</option><option value="08:00">8:00 AM</option><option value="08:30">8:30 AM</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option></select><span class="hint">Between 8 AM and 6 PM.</span></div>
         <div class="field"><label class="l" for="f-guests">Guests</label><input id="f-guests" type="number" inputmode="numeric" min="1" placeholder="About how many?"></div>
         <div class="field"><label class="l" for="f-type">Occasion</label>
           <select id="f-type"><option value="">Choose one</option><option>Office or meeting</option><option>Birthday or party</option><option>Baby or bridal shower</option><option>Wedding</option><option>Church or school event</option><option>Holiday gathering</option><option>Something else</option></select></div>
@@ -308,22 +314,24 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
       <div class="sec-head"><span class="n">4</span><h2 id="h-notes">Notes</h2><span class="opt">Optional</span></div>
       <div class="field"><label class="l" for="f-notes">Anything you'd like us to know</label><textarea id="f-notes"></textarea></div>
     </section>
+    <div class="notice"><b>You're sending an inquiry.</b><span>Nothing is charged or final yet. We'll review your request and confirm your order, pickup and final price with you.</span></div>
   </form>
 
   <section id="slip-wrap" hidden aria-labelledby="h-slip">
-    <div class="sec-head" style="margin-bottom:18px"><span class="n">✓</span><h2 id="h-slip">Your order slip</h2></div>
+    <div class="sec-head" style="margin-bottom:18px"><span class="n">✓</span><h2 id="h-slip">Your inquiry slip</h2></div>
+    <div class="notice" style="margin-bottom:18px"><b>This is an inquiry, not a confirmed order.</b><span>Your order is finalized once we review your request and confirm the details and final price with you.</span></div>
     <div class="slip">
-      <div class="slip-head"><span class="wm" role="img" aria-label="Sweet Bee Bakehouse"></span><small>Catering<br>request</small></div>
+      <div class="slip-head"><span class="wm" role="img" aria-label="Sweet Bee Bakehouse"></span><small>Catering<br>inquiry</small></div>
       <pre id="slip-text"></pre>
     </div>
     <div class="slip-actions">
-      <button class="cta" type="button" id="copy">Copy order slip</button>
+      <button class="cta" type="button" id="copy">Copy inquiry slip</button>
       <button class="ghost" type="button" id="edit">Edit order</button>
     </div>
     <ol class="how">
-      <li><span>Copy your order slip.</span></li>
+      <li><span>Copy your inquiry slip.</span></li>
       <li><span>Send us an Instagram DM with the word <span class="dm">CATERING</span> and paste the slip.</span></li>
-      <li><span>We'll reply to confirm your pickup date and final price.</span></li>
+      <li><span>We'll review it and reply to confirm your pickup date and final price. Your order is final once we confirm.</span></li>
     </ol>
     <p class="hint" id="copy-status" aria-live="polite"></p>
   </section>
@@ -331,14 +339,14 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
   <footer>
     <span class="badge"><img src="bee.png" alt=""></span>
     <span class="wm" role="img" aria-label="Sweet Bee Bakehouse"></span>
-    <span class="muted" style="font-size:13px">6-day order notice · Monday to Saturday pickup · No Sunday pickups</span>
+    <span class="muted" style="font-size:13px">One week minimum notice · Pickup Wednesday to Saturday, 8 AM to 6 PM</span>
   </footer>
 </div>
 
 <div class="tally" role="region" aria-label="Order tally">
   <div class="tally-in">
     <div class="meter"><b id="t-main">Nothing added yet</b><span id="t-sub">Pick a package or add by the dozen</span></div>
-    <button class="cta" type="button" id="review">Review slip</button>
+    <button class="cta" type="button" id="review">Review inquiry</button>
   </div>
 </div>
 
@@ -500,6 +508,7 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     Object.keys(st.alc).forEach(id=>{ const n=st.alc[id]; if(!n) return; const o=ALL[id];
       const dz=o.per===24?n*2:n; for(let i=0;i<dz;i++) dozens.push(o.kind);
       alcPrice+=n*o.price; alcLines.push(`${o.per===24? (n*24)+' pcs' : n+' doz'} ${o.name}  ·  ${money(n*o.price)}`); });
+    dozens.sort((a,b)=>(a==='pending')-(b==='pending'));
     const filled=dozens.filter(k=>k!=='pending').length;
     return {p,dozens,filled,pkgPrice,pkgDone,pkgLines,pkgProblem,alcPrice,alcLines};
   }
@@ -520,8 +529,8 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     const total=c.pkgPrice+c.alcPrice;
     if(c.filled===0 && !p){ $('t-main').textContent='Nothing added yet'; $('t-sub').textContent='Pick a package or add by the dozen'; }
     else {
-      $('t-main').textContent = (p && !c.pkgDone && p.croiss) ? `Package ${p.id} · from ${p.price.split('–')[0]}` : `${c.filled} dozen · est. ${money(total + ((p&&!c.pkgDone&&p.fixed)?0:0))}`;
-      $('t-sub').textContent = p ? (c.pkgDone ? `Package ${p.id}${c.alcPrice?' + add-ons':''}` : 'Finish your package picks') : 'Build your own';
+      $('t-main').textContent = (p && !c.pkgDone && p.croiss) ? `Package ${p.id} · from ${p.price.split('–')[0]}` : `${c.filled} dozen · est. ${money(total)}`;
+      $('t-sub').textContent = p ? (c.pkgDone ? `Package ${p.id}${c.alcPrice?' + add-ons':''} · estimate` : (c.alcPrice?`+ ${money(c.alcPrice)} add-ons · `:'')+'Finish your picks') : 'Build your own · estimate';
     }
     if(c.pkgDone) $('err-pkg').textContent='';
     if(c.filled) $('err-comb').textContent='';
@@ -529,18 +538,19 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     return c;
   }
 
-  // ---- dates: 6-day notice, no Sundays
+  // ---- dates: one week notice, Wednesday to Saturday
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const earliest=new Date(); earliest.setHours(12,0,0,0); earliest.setDate(earliest.getDate()+6);
-  if(earliest.getDay()===0) earliest.setDate(earliest.getDate()+1);
+  const OPEN=[3,4,5,6]; // Wednesday to Saturday
+  const earliest=new Date(); earliest.setHours(12,0,0,0); earliest.setDate(earliest.getDate()+7);
+  while(!OPEN.includes(earliest.getDay())) earliest.setDate(earliest.getDate()+1);
   $('f-date').min=iso(earliest);
   const niceDate=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-  $('date-hint').textContent=`Monday to Saturday. Earliest pickup: ${niceDate(earliest)}.`;
+  $('date-hint').textContent=`Wednesday to Saturday. Earliest pickup: ${niceDate(earliest)}.`;
   function dateProblem(v){
     if(!v) return 'your pickup date';
     const d=new Date(v+'T12:00:00');
-    if(d<earliest) return `a pickup date on or after ${niceDate(earliest)} (6-day notice)`;
-    if(d.getDay()===0) return 'a pickup date from Monday to Saturday (no Sunday pickups)';
+    if(d<earliest) return `a pickup date on or after ${niceDate(earliest)} (one week minimum notice)`;
+    if(!OPEN.includes(d.getDay())) return 'a pickup date from Wednesday to Saturday';
     return '';
   }
   $('f-date').addEventListener('change',()=>{ const pr=dateProblem($('f-date').value);
@@ -564,7 +574,7 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     const c=update();
     const name=$('f-name').value.trim(), phone=$('f-phone').value.trim(), email=$('f-email').value.trim(), date=$('f-date').value;
     const probs=[]; if(!name) probs.push('your name'); if(!phone&&!email) probs.push('a phone number or email');
-    const dp=dateProblem(date); if(dp) probs.push(dp);
+    const dp=dateProblem(date); if(dp) probs.push(dp); if(!$('f-time').value) probs.push('a pickup time between 8 AM and 6 PM');
     $('err-event').textContent = probs.length ? 'Add '+probs.join(', ').replace(/, ([^,]*)$/,' and $1')+'.' : '';
     $('err-pkg').textContent = c.p && !c.pkgDone ? c.pkgProblem : '';
     $('err-comb').textContent = !c.p && c.filled===0 ? 'Choose a package or add at least one dozen to the comb.' : '';
@@ -572,7 +582,7 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     if(c.p && !c.pkgDone){ $('h-pkg').scrollIntoView({behavior:'smooth',block:'start'}); return; }
     if(!c.p && c.filled===0){ $('h-comb').scrollIntoView({behavior:'smooth',block:'start'}); return; }
     const d=new Date(date+'T12:00:00'), L=[];
-    L.push('SWEET BEE CATERING REQUEST','');
+    L.push('SWEET BEE CATERING INQUIRY','(Not a final order. Sweet Bee will review and confirm.)','');
     L.push('Name: '+name); if(phone) L.push('Phone: '+phone); if(email) L.push('Email: '+email);
     if($('f-ig').value.trim()) L.push('Instagram: '+$('f-ig').value.trim());
     L.push('Pickup: '+d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+($('f-time').value?' at '+fmtTime($('f-time').value):''));
@@ -580,7 +590,7 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
     if($('f-guests').value) L.push('Guests: about '+$('f-guests').value);
     if(c.p){ L.push('',`PACKAGE ${c.p.id}  ·  ${money(c.pkgPrice)}`); c.pkgLines.forEach(x=>L.push('  '+x)); }
     if(c.alcLines.length){ L.push('', c.p?'ADDED TO THE COMB':'BUILD YOUR OWN'); c.alcLines.forEach(x=>L.push('  '+x)); }
-    L.push('',`Estimated total: ${money(c.pkgPrice+c.alcPrice)} before tax  ·  ${c.filled} dozen`);
+    L.push('',`Estimated total: ${money(c.pkgPrice+c.alcPrice)} before tax  ·  ${c.filled} dozen`,'Final price confirmed by Sweet Bee.');
     if($('f-notes').value.trim()) L.push('','Notes: '+$('f-notes').value.trim());
     $('slip-text').textContent=L.join('\n');
     $('slip-wrap').hidden=false; $('copy-status').textContent='';
@@ -591,7 +601,7 @@ footer .wm{width:200px; -webkit-mask-position:center; mask-position:center}
   $('edit').onclick=()=>$('h-pkg').scrollIntoView({behavior:'smooth',block:'start'});
   $('copy').onclick=()=>{
     const txt=$('slip-text').textContent;
-    const done=()=>{ $('copy-status').textContent='Copied. Now DM us “CATERING” on Instagram and paste your slip.'; };
+    const done=()=>{ $('copy-status').textContent='Copied. Now DM us “CATERING” on Instagram and paste your slip. We’ll review and confirm your order.'; };
     const fallback=()=>{ const r=document.createRange(); r.selectNodeContents($('slip-text')); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
       $('copy-status').textContent='Your slip is selected. Copy it, then DM us “CATERING” on Instagram and paste it.'; };
     try{ navigator.clipboard.writeText(txt).then(done,fallback); }catch(e){ fallback(); }
